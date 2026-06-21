@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matcha &mdash; Happiness in a Bowl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#4a6a1e;
+    --bg-darker:#42601a;
+    --blob-light:#8fae5e;
+    --text-pale:#cfe39d;
+    --text-accent:#e2ef72;
+    --nav-text:#eef2da;
+    --cup-white:#f8f7ee;
+    --cup-shade:#e3e2d2;
+    --matcha-1:#9bbd3c;
+    --matcha-2:#6f8f1f;
+    --leaf-dark:#385c17;
+    --leaf-mid:#4f7820;
+    --leaf-light:#6a9430;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--bg-darker);
+    font-family:'EB Garamond', serif;
+  }
+
+  .page{
+    position:relative;
+    min-height:100vh;
+    width:100%;
+    background:var(--bg-dark);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- background blobs ---------- */
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    background:var(--blob-light);
+    z-index:0;
+  }
+  .blob-tl{ width:300px; height:300px; top:-110px; left:-90px; }
+  .blob-tr{ width:210px; height:210px; top:-90px; right:-70px; }
+  .blob-bl-big{ width:520px; height:520px; bottom:-260px; left:-180px; }
+  .blob-bl-mid{ width:230px; height:230px; bottom:160px; left:-90px; }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:relative;
+    z-index:3;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:clamp(18px, 3vw, 40px);
+    padding:32px clamp(20px, 5vw, 56px) 0;
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:var(--nav-text);
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:.04em;
+  }
+  nav a.active{ color:var(--text-accent); }
+  nav .dropdown{ display:inline-flex; align-items:center; gap:5px; }
+  nav .dropdown::after{
+    content:"";
+    width:6px; height:6px;
+    border-right:1.5px solid var(--nav-text);
+    border-bottom:1.5px solid var(--nav-text);
+    transform:rotate(45deg);
+    margin-top:-3px;
+  }
+
+  /* ---------- main hero ---------- */
+  main{
+    position:relative;
+    z-index:2;
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    padding:20px clamp(20px, 6vw, 70px) 50px;
+    flex-wrap:wrap;
+  }
+
+  .hero-text{
+    max-width:480px;
+    padding-top:10px;
+  }
+  .hero-text h1{
+    margin:0;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(26px, 2.9vw, 34px);
+    line-height:1.55;
+    letter-spacing:.045em;
+    color:var(--text-pale);
+  }
+  .hero-text h1 .accent{
+    color:var(--text-accent);
+    font-weight:700;
+  }
+
+  .hero-art{
+    flex:1 1 420px;
+    max-width:520px;
+    display:flex;
+    justify-content:center;
+  }
+  .hero-art svg{
+    width:100%;
+    height:auto;
+    max-width:480px;
+    overflow:visible;
+  }
+
+  @media (max-width:880px){
+    nav{ justify-content:center; }
+    main{ flex-direction:column-reverse; text-align:center; padding-bottom:40px; }
+    .hero-text{ max-width:560px; }
+    .hero-text h1{ text-align:center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="blob blob-bl-big"></div>
+  <div class="blob blob-bl-mid"></div>
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-tr"></div>
+
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Shop</a>
+    <a href="#" class="dropdown">Products</a>
+    <a href="#">Custom Orders</a>
+    <a href="#">Contect</a>
+  </nav>
+
+  <main>
+    <div class="hero-text">
+      <h1>Happiness is a freshly<br>whisked bowl of <span class="accent">MATCHA</span></h1>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="powderGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a9cb52"/>
+            <stop offset="100%" stop-color="#6e8e22"/>
+          </linearGradient>
+          <linearGradient id="matchaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b7d65d"/>
+            <stop offset="100%" stop-color="#7a9a28"/>
+          </linearGradient>
+          <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e9e8db"/>
+            <stop offset="55%" stop-color="#faf9f1"/>
+            <stop offset="100%" stop-color="#e3e2d2"/>
+          </linearGradient>
+          <radialGradient id="saucerShadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#33490f" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#33490f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- ===== tea leaves (behind powder) ===== -->
+        <g transform="translate(175,235)">
+          <g transform="rotate(-52)">
+            <path d="M0,150 C-34,90 -34,-90 0,-150 C34,-90 34,90 0,150 Z" fill="#385c17"/>
+            <line x1="0" y1="130" x2="0" y2="-130" stroke="#2c4a10" stroke-width="2" opacity="0.6"/>
+          </g>
+          <g transform="rotate(-26)">
+            <path d="M0,165 C-37,100 -37,-100 0,-165 C37,-100 37,100 0,165 Z" fill="#4f7820"/>
+            <line x1="0" y1="145" x2="0" y2="-145" stroke="#3a5c16" stroke-width="2" opacity="0.6"/>
+          </g>
+          <g transform="rotate(0)">
+            <path d="M0,178 C-40,108 -40,-108 0,-178 C40,-108 40,108 0,178 Z" fill="#5e8a26"/>
+            <line x1="0" y1="155" x2="0" y2="-155" stroke="#46691b" stroke-width="2" opacity="0.6"/>
+          </g>
+          <g transform="rotate(26)">
+            <path d="M0,165 C-37,100 -37,-100 0,-165 C37,-100 37,100 0,165 Z" fill="#4f7820"/>
+            <line x1="0" y1="145" x2="0" y2="-145" stroke="#3a5c16" stroke-width="2" opacity="0.6"/>
+          </g>
+          <g transform="rotate(52)">
+            <path d="M0,150 C-34,90 -34,-90 0,-150 C34,-90 34,90 0,150 Z" fill="#385c17"/>
+            <line x1="0" y1="130" x2="0" y2="-130" stroke="#2c4a10" stroke-width="2" opacity="0.6"/>
+          </g>
+        </g>
+
+        <!-- ===== matcha powder pile ===== -->
+        <g>
+          <ellipse cx="185" cy="345" rx="150" ry="50" fill="url(#powderGrad)"/>
+          <circle cx="100" cy="300" r="62" fill="url(#powderGrad)"/>
+          <circle cx="160" cy="262" r="80" fill="url(#powderGrad)"/>
+          <circle cx="225" cy="280" r="74" fill="url(#powderGrad)"/>
+          <circle cx="185" cy="225" r="46" fill="url(#powderGrad)"/>
+          <circle cx="262" cy="312" r="55" fill="url(#powderGrad)"/>
+
+          <!-- scattered spilled powder -->
+          <circle cx="55" cy="352" r="17" fill="url(#powderGrad)"/>
+          <circle cx="32" cy="362" r="11" fill="url(#powderGrad)"/>
+          <circle cx="85" cy="372" r="13" fill="url(#powderGrad)"/>
+
+          <!-- texture specks -->
+          <g fill="#4f6c18" opacity="0.55">
+            <circle cx="140" cy="290" r="3"/>
+            <circle cx="170" cy="250" r="2.5"/>
+            <circle cx="205" cy="300" r="3"/>
+            <circle cx="115" cy="320" r="2.5"/>
+            <circle cx="240" cy="295" r="3"/>
+            <circle cx="190" cy="330" r="2.5"/>
+            <circle cx="80" cy="335" r="2.5"/>
+            <circle cx="160" cy="320" r="2"/>
+          </g>
+          <g fill="#d7e89a" opacity="0.5">
+            <circle cx="150" cy="240" r="2.5"/>
+            <circle cx="200" cy="260" r="2"/>
+            <circle cx="120" cy="280" r="2"/>
+          </g>
+        </g>
+
+        <!-- ===== saucer + cup ===== -->
+        <ellipse cx="300" cy="372" rx="140" ry="26" fill="url(#saucerShadow)"/>
+        <ellipse cx="300" cy="358" rx="128" ry="32" fill="var(--cup-white)"/>
+        <ellipse cx="300" cy="356" rx="128" ry="32" fill="#f8f7ee" stroke="#d9d8c8" stroke-width="1.5"/>
+        <ellipse cx="300" cy="350" rx="78" ry="15" fill="none" stroke="#d9d8c8" stroke-width="1.5" opacity="0.8"/>
+
+        <!-- handle -->
+        <path d="M392,250 C432,250 440,300 410,318 C422,294 416,266 388,266 Z" fill="url(#cupGrad)" stroke="#d9d8c8" stroke-width="1.5"/>
+
+        <!-- cup body -->
+        <path d="M212,222 L388,222 L378,330 C376,344 230,344 222,330 Z" fill="url(#cupGrad)" stroke="#d9d8c8" stroke-width="1.5"/>
+
+        <!-- rim highlight -->
+        <ellipse cx="300" cy="222" rx="90" ry="17" fill="#fbfaf3" stroke="#d9d8c8" stroke-width="1.5"/>
+
+        <!-- matcha surface -->
+        <ellipse cx="300" cy="221" rx="80" ry="14" fill="url(#matchaGrad)"/>
+
+        <!-- latte art rosetta -->
+        <g stroke="#f7f6ec" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.95">
+          <path d="M300,228 C300,222 300,214 300,206"/>
+          <path d="M300,224 C290,221 282,218 274,213"/>
+          <path d="M300,221 C291,217 284,213 277,207"/>
+          <path d="M300,218 C292,214 286,210 280,204"/>
+          <path d="M300,224 C310,221 318,218 326,213"/>
+          <path d="M300,221 C309,217 316,213 323,207"/>
+          <path d="M300,218 C310,214 316,210 320,204"/>
+        </g>
+        <path d="M300,206 C296,210 296,216 300,219 C304,216 304,210 300,206 Z" fill="#f7f6ec" opacity="0.95"/>
+      </svg>
+    </div>
+  </main>
+</div>
+</body>
+</html>
